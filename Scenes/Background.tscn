@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bgcjfn65bxkm5"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1764652635]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1139598998]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11611115, 0.23559992, 0.778125, 1)
+
+[node name="Line2D2" type="Line2D" parent="." unique_id=1239835780]
+rotation = 1.5707964
+points = PackedVector2Array(324, -1152, 324, 0)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1469619374]
+points = PackedVector2Array(576, 0, 576, 648)
+default_color = Color(0, 0, 0, 1)

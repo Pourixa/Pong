@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bmfn77rrgc7ep"]
+
+[ext_resource type="PackedScene" uid="uid://bgcjfn65bxkm5" path="res://Scenes/Background.tscn" id="1_tumq0"]
+[ext_resource type="PackedScene" uid="uid://hwuxvk285wxv" path="res://Scenes/Rocket.tscn" id="2_k5f4k"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://Scenes/ball.tscn" id="3_6phgx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51e2h"]
+size = Vector2(5.035552e-05, 1152)
+
+[node name="Level" type="Node2D" unique_id=1262879197]
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=123405770]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders" unique_id=871720197]
+position = Vector2(576, 0)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_51e2h")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders" unique_id=524158708]
+position = Vector2(576, 648)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_51e2h")
+
+[node name="CanvasLayer" parent="." unique_id=1764652635 instance=ExtResource("1_tumq0")]
+layer = -1
+
+[node name="Rockets" type="Node2D" parent="." unique_id=268545797]
+
+[node name="Rocket1" parent="Rockets" unique_id=73326026 instance=ExtResource("2_k5f4k")]
+position = Vector2(55, 188)
+playerColor = Color(0, 1, 0, 1)
+
+[node name="Rocket2" parent="Rockets" unique_id=1324411516 instance=ExtResource("2_k5f4k")]
+position = Vector2(1097, 188)
+
+[node name="Ball" parent="." unique_id=1193920729 instance=ExtResource("3_6phgx")]
+position = Vector2(99, 324)
