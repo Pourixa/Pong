@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bmfn77rrgc7ep"]
+
+[ext_resource type="Script" uid="uid://kugryf0l3b1" path="res://Scenes/pvp.gd" id="1_lw434"]
+[ext_resource type="PackedScene" uid="uid://bgcjfn65bxkm5" path="res://Scenes/Background.tscn" id="2_grdge"]
+[ext_resource type="PackedScene" uid="uid://hwuxvk285wxv" path="res://Scenes/Rocket.tscn" id="3_7oq2s"]
+[ext_resource type="PackedScene" uid="uid://mkm1wjtvulh0" path="res://Scenes/ui.tscn" id="4_743lv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51e2h"]
+size = Vector2(5.035552e-05, 1152)
+
+[node name="PVP" type="Node2D" unique_id=1262879197]
+script = ExtResource("1_lw434")
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=123405770]
+position = Vector2(576, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders" unique_id=871720197]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_51e2h")
+
+[node name="Borders2" type="StaticBody2D" parent="." unique_id=1951239419]
+position = Vector2(576, 648)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders2" unique_id=524158708]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_51e2h")
+
+[node name="Table" parent="." unique_id=1764652635 instance=ExtResource("2_grdge")]
+layer = -1
+
+[node name="Rockets" type="Node2D" parent="." unique_id=268545797]
+
+[node name="Rocket1" parent="Rockets" unique_id=73326026 instance=ExtResource("3_7oq2s")]
+position = Vector2(55, 324)
+up_direction = Vector2(0, 1)
+playerColor = Color(0, 1, 0, 1)
+upAction = "up1"
+downAction = "down1"
+x = 55
+
+[node name="Rocket2" parent="Rockets" unique_id=1324411516 instance=ExtResource("3_7oq2s")]
+position = Vector2(1097, 324)
+up_direction = Vector2(0, 1)
+upAction = "up2"
+downAction = "down2"
+x = 1097
+
+[node name="UI" parent="." unique_id=1010675975 instance=ExtResource("4_743lv")]
