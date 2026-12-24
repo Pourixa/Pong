@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cqed6155whd33"]
+
+[ext_resource type="PackedScene" uid="uid://hwuxvk285wxv" path="res://Scenes/Rocket.tscn" id="1_y8wit"]
+[ext_resource type="Script" uid="uid://cthfbs2ktxxx8" path="res://Scenes/ai.gd" id="2_wxquw"]
+
+[node name="ai" unique_id=1324411516 instance=ExtResource("1_y8wit")]
+script = ExtResource("2_wxquw")
