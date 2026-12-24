@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bkgsgplmdrdk4"]
 
 [ext_resource type="Script" uid="uid://cnjbxc0onp45c" path="res://Ball.gd" id="1_d60mj"]
+[ext_resource type="AudioStream" uid="uid://bp7o6xf6cl8b5" path="res://freesound_community-ping-pong-ball-100074 (mp3cut.net).mp3" id="2_ij5cq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ij5cq"]
 radius = 25.0
@@ -10,3 +11,6 @@ script = ExtResource("1_d60mj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=229250423]
 shape = SubResource("CircleShape2D_ij5cq")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=236666455]
+stream = ExtResource("2_ij5cq")

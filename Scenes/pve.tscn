@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cqed6155whd33" path="res://Scenes/AI.tscn" id="3_loerc"]
 [ext_resource type="PackedScene" uid="uid://hwuxvk285wxv" path="res://Scenes/Rocket.tscn" id="3_pinj2"]
 [ext_resource type="PackedScene" uid="uid://mkm1wjtvulh0" path="res://Scenes/ui.tscn" id="4_kvdv0"]
+[ext_resource type="AudioStream" uid="uid://ddfe0i1mwrx6a" path="res://freesound_community-snd_fragment_retrievewav-14728.mp3" id="6_pinj2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_51e2h"]
 size = Vector2(5.035552e-05, 1152)
@@ -44,3 +45,8 @@ downAction = "down2"
 x = 1097
 
 [node name="UI" parent="." unique_id=1010675975 instance=ExtResource("4_kvdv0")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1923762765]
+stream = ExtResource("6_pinj2")
+
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]

@@ -19,5 +19,6 @@ func _physics_process(delta: float) -> void:
 	Globals.ballPos = position;
 	var col = move_and_collide(direction * speed * delta)
 	if col:
+		$AudioStreamPlayer2D.play()
 		direction = direction.bounce(col.get_normal()).normalized()
 		speed = min(speed + impactSpeed, 1000.0)

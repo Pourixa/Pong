@@ -4,6 +4,7 @@ var ballScene:PackedScene = load("res://Scenes/ball.tscn")
 var ball;
 var size
 var menu = load("res://Scenes/menu.tscn")
+var pointScored := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	ball = ballScene.instantiate()
@@ -19,13 +20,18 @@ func _input(event: InputEvent) -> void:
 		get_tree().change_scene_to_packed(menu)
 
 func _physics_process(delta: float) -> void:
-	if ball.position.x > size.x :
+	if not pointScored and ball.position.x > size.x:
+		pointScored = true
 		Globals.score[0] += 1;
 		Globals.ballDirection = Vector2(1,0.5).normalized()
-		get_tree().reload_current_scene()
-	elif ball.position.x < 0 :
+		$AudioStreamPlayer2D.play()
+	elif not pointScored and ball.position.x < 0:
+		pointScored = true
 		Globals.score[1] += 1;
 		Globals.ballDirection = Vector2(-1,0.5).normalized()
-		get_tree().reload_current_scene()
+		$AudioStreamPlayer2D.play()
+
+func _on_audio_stream_player_2d_finished() -> void:
+	get_tree().reload_current_scene()
 		
 		
